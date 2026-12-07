@@ -52,7 +52,7 @@ A.question = function () {
     '<div class="hp"><div id="hpbar" style="width:' + (B.hp / B.n * 100) + '%"></div></div>' +
     '<div class="arow2"><div class="combo" id="combo">' + (B.combo >= 2 ? '🔥 ' + B.combo + '연속!' : '') + '</div>' + lv + '</div></div>' +
     (q.passage ? '<div class="passage">' + q.passage + '</div>' : '') +
-    '<div class="qbox">' + q.q + (q.say ? '<div style="text-align:center;margin-top:6px"><button class="btn ghost" style="display:inline-block;width:auto;padding:8px 16px;font-size:16px" data-act="say">🔊 발음 듣기</button></div>' : '') + '</div>' +
+    '<div class="qbox">' + q.q + ((q.say && !q.sayAfter) ? '<div style="text-align:center;margin-top:6px"><button class="btn ghost" style="display:inline-block;width:auto;padding:8px 16px;font-size:16px" data-act="say">🔊 발음 듣기</button></div>' : '') + '</div>' +
     '<div id="choices">' + ch + '</div><div id="after"></div>'
   );
 };
@@ -102,6 +102,7 @@ A.pick = function (i) {
   var last = (B.i >= B.n - 1) || B.hearts <= 0;
   document.getElementById('after').innerHTML =
     '<div class="fb ' + (ok ? 'ok' : 'no') + '">' + (ok ? '<b>정답!</b>' + msg : '<b>아쉬워요. 정답은 “' + q.choices[q.ans] + '”</b>' + (q.why && q.why[q.choices[+i]] ? '<div class="why">내가 고른 “' + q.choices[+i] + '”: ' + q.why[q.choices[+i]] + '</div>' : '')) + '<div class="expl">' + q.exp + '</div></div>' +
+    (q.say && q.sayAfter ? '<div style="margin-bottom:10px"><button class="btn ghost" data-act="say">🔊 발음 듣기</button></div>' : '') +
     '<button class="btn mint" data-act="next">' + (last ? '결과 보기' : '다음 문제') + '</button>';
   var after = document.getElementById('after');
   if (after && after.scrollIntoView) after.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

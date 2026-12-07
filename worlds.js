@@ -31,11 +31,11 @@ W.worlds = [
     boss: { name: '글자용', kind: 'octo' }
   },
   {
-    id: 'english', name: '영어 바다', sub: '단어의 파도', hue: 195, skyA: '#2aa6d6', skyB: '#0f3a5f',
+    id: 'english', name: '영어 바다', sub: '단어와 문장의 파도', hue: 195, skyA: '#2aa6d6', skyB: '#0f3a5f',
     stages: [
-      { id: 'e1', name: '영어 단어 1', mon: ['단어펭귄', 'round'], gen: function () { return G.engQ(0, 20); } },
-      { id: 'e2', name: '영어 단어 2', mon: ['문장고래', 'blob'], gen: function () { return G.engQ(20, 40); } },
-      { id: 'e3', name: '영어 단어 3', mon: ['발음문어', 'octo'], gen: function () { return G.engQ(40, 60); } }
+      { id: 'e1', name: '영어 단어·문장 1', mon: ['단어펭귄', 'round'], gen: function () { return G.engMix(0, 20, 0, 13); } },
+      { id: 'e2', name: '영어 단어·문장 2', mon: ['문장고래', 'blob'], gen: function () { return G.engMix(20, 40, 13, 26); } },
+      { id: 'e3', name: '영어 단어·문장 3', mon: ['발음문어', 'octo'], gen: function () { return G.engMix(40, 60, 26, 40); } }
     ],
     boss: { name: '영어 해적왕', kind: 'owl' }
   },

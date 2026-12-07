@@ -17,13 +17,32 @@ V.stars = function () {
 };
 
 V.beep = function (kind) { Snd.sfx(kind); };
+V.enVoice = function () {
+  var vs = [], best = null, i;
+  try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+  for (i = 0; i < vs.length; i++) if (/^en[-_]US/i.test(vs[i].lang)) { best = vs[i]; break; }
+  if (!best) for (i = 0; i < vs.length; i++) if (/^en/i.test(vs[i].lang)) { best = vs[i]; break; }
+  return best;
+};
 V.say = function (w) {
-  try {
-    if (!window.speechSynthesis) return;
-    var u = new SpeechSynthesisUtterance(w);
-    u.lang = 'en-US'; u.rate = 0.85;
-    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-  } catch (e) {}
+  var ss = window.speechSynthesis;
+  if (!ss || typeof SpeechSynthesisUtterance === 'undefined') { V.toast('이 기기에서는 발음 듣기를 쓸 수 없어요', 2800); return; }
+  var speak = function () {
+    try {
+      var u = new SpeechSynthesisUtterance(w), heard = false;
+      u.lang = 'en-US'; u.rate = 0.85;
+      var v = V.enVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+      u.onstart = function () { heard = true; };
+      u.onerror = function (e) { if (e && e.error !== 'canceled' && e.error !== 'interrupted') V.toast('소리를 내지 못했어요. 기기 소리와 음성 설정을 확인해 주세요', 3200); };
+      if (ss.speaking || ss.pending) ss.cancel();
+      setTimeout(function () { ss.speak(u); if (ss.paused) ss.resume(); }, 60);
+      setTimeout(function () { if (!heard && !ss.speaking) V.toast('소리가 나지 않아요. 기기 음량과 영어 음성(TTS) 설정을 확인해 주세요', 3800); }, 2000);
+    } catch (e) {}
+  };
+  if (ss.getVoices().length) return speak();
+  var done = false, fin = function () { if (done) return; done = true; speak(); };
+  try { ss.addEventListener('voiceschanged', fin, { once: true }); } catch (e) {}
+  setTimeout(fin, 700);
 };
 
 V.toast = function (msg, ms) {

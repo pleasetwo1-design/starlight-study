@@ -53,7 +53,7 @@ G.engQ = function (lo, hi) {
     return G.mk('english', '영어 단어', '<span class="big">' + it[0] + '</span><div class="sub">알맞은 뜻을 골라요</div>', it[1], rest.map(function (x) { return x[1]; }), it[0] + ' = ' + it[1] + '. 소리 내어 읽어 보면 더 오래 기억나요!', { say: it[0], ik: 'eng:' + i, why: why });
   }
   rest.forEach(function (x) { why[x[0]] = x[0] + ' = ' + x[1]; });
-  return G.mk('english', '영어 단어', '<span class="big">' + it[1] + '</span><div class="sub">알맞은 영어 단어를 골라요</div>', it[0], rest.map(function (x) { return x[0]; }), it[1] + ' = ' + it[0] + '. 소리 내어 읽어 보면 더 오래 기억나요!', { say: it[0], ik: 'eng:' + i, why: why });
+  return G.mk('english', '영어 단어', '<span class="big">' + it[1] + '</span><div class="sub">알맞은 영어 단어를 골라요</div>', it[0], rest.map(function (x) { return x[0]; }), it[1] + ' = ' + it[0] + '. 소리 내어 읽어 보면 더 오래 기억나요!', { say: it[0], sayAfter: true, ik: 'eng:' + i, why: why });
 };
 G.knowQ = function (cat) {
   var idx = [];
@@ -87,3 +87,18 @@ G.collect = function (fn, n) {
   }
   return out;
 };
+
+/* 영어 문장 문제: ① 빈칸에 알맞은 말 고르기 ② 문장의 뜻 고르기 */
+G.sentQ = function (lo, hi) {
+  var i = G.item('sent', BANK.sent, lo, hi), it = BANK.sent[i];
+  var full = function (w) { return it[0].replace('___', w); };
+  if (Math.random() < 0.6) {
+    var why = {};
+    it[2].forEach(function (w) { why[w] = '“' + full(w) + '”은 어색한 문장이에요.'; });
+    return G.mk('english', '영어 문장', '<span class="big" style="font-size:25px">' + it[0].replace('___', '<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>') + '</span><div class="sub">뜻: ' + it[3] + '</div><div class="sub">빈칸에 알맞은 말을 골라요</div>', it[1], it[2], full(it[1]) + ' = ' + it[3] + ' 💡 ' + it[4], { say: full(it[1]), sayAfter: true, ik: 'sent:' + i, why: why });
+  }
+  var rest = G.shuffle(BANK.sent.filter(function (_, j) { return j !== i; })), why2 = {};
+  rest.forEach(function (x) { why2[x[3]] = '이건 “' + x[0].replace('___', x[1]) + '”의 뜻이에요.'; });
+  return G.mk('english', '영어 문장', '<span class="big" style="font-size:24px">' + full(it[1]) + '</span><div class="sub">알맞은 뜻을 골라요</div>', it[3], rest.map(function (x) { return x[3]; }), full(it[1]) + ' = ' + it[3] + ' 💡 ' + it[4], { say: full(it[1]), ik: 'sent:' + i, why: why2 });
+};
+G.engMix = function (lo, hi, slo, shi) { return Math.random() < 0.4 ? G.sentQ(slo, shi) : G.engQ(lo, hi); };
