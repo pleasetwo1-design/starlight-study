@@ -45,6 +45,14 @@ A.gradePick = function () {
   }).join('') + '</div></div>';
 };
 
+/* 공개판: 월드 지도 위에서 학년 바꾸기 */
+A.gradeBar = function () {
+  if (!A.isPublic()) return '';
+  return '<div class="grid2" style="margin-bottom:12px">' + (APP_CFG.grades || []).filter(function (x) { return x.ready; }).map(function (x) {
+    return '<button class="btn ' + (x.g === W.grade ? '' : 'ghost') + '" data-act="gradeset:' + x.g + '">' + x.g + '학년</button>';
+  }).join('') + '</div>';
+};
+
 /* 처음 한 번: 이름 정하기 */
 A.intro = function () {
   Snd.want = 'home';
@@ -90,10 +98,10 @@ A.map = function () {
   var cards = W.worlds.map(function (w) {
     var list = W.stageList(w), st = 0, cl = 0;
     list.forEach(function (s) { st += W.stars(s.id); if (W.stars(s.id) > 0) cl++; });
-    return '<button class="wcard" data-act="world:' + w.id + '"><div class="wscene">' + Art.scene(w.id) + '<div class="wmon">' + Art.monsterOf(list[list.length - 1], { shadow: W.stars(w.id + '-boss') === 0 }) + '</div></div>' +
+    return '<button class="wcard" data-act="world:' + w.id + '"><div class="wscene">' + Art.scene(w.id) + '<div class="wmon">' + Art.monsterOf(list[list.length - 1], { shadow: W.stars(W.bossId(w)) === 0 }) + '</div></div>' +
       '<div class="wtxt"><b>' + w.name + '</b><small>' + w.sub + '</small><div class="wprog"><div style="width:' + Math.round(cl / list.length * 100) + '%"></div></div><small>' + cl + '/' + list.length + ' 클리어 · ★ ' + st + '/' + (list.length * 3) + '</small></div></button>';
   }).join('');
-  V.render(V.top('home', '월드 지도') + '<div class="wlist">' + cards + '</div>');
+  V.render(V.top('home', '월드 지도') + A.gradeBar() + '<div class="wlist">' + cards + '</div>');
 };
 
 A.world = function (id) {

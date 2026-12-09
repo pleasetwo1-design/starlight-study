@@ -8,10 +8,9 @@ window.APP_CFG = {
   storeName: '곳간링크 별빛공부',
   /* 학년별 준비 상태: ready=true인 학년만 고를 수 있어요 */
   grades: [
-    { g: 3, ready: false },
-    { g: 4, ready: false },
-    { g: 5, ready: true, term: '1학기' },
-    { g: 6, ready: false }
+    { g: 4, ready: true },
+    { g: 5, ready: true },
+    { g: 6, ready: true }
   ]
 };
 window.SYNC_CFG = {};
