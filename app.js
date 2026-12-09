@@ -34,13 +34,25 @@ A.mission = function (go) {
   if (st) A.stageIntro(st.id); else A.map();
 };
 
+A.isPublic = function () { return !!(window.APP_CFG && APP_CFG.edition === 'public'); };
+/* 공개판: 학년 고르기 (준비된 학년만 누를 수 있어요) */
+A.gradePick = function () {
+  if (!A.isPublic()) return '';
+  var gs = APP_CFG.grades || [], cur = S.s.grade || 0;
+  if (!cur) { for (var i = 0; i < gs.length; i++) if (gs[i].ready) { cur = gs[i].g; break; } S.s.grade = cur; }
+  return '<div class="card"><h3>몇 학년이에요?</h3><div class="grid2">' + gs.map(function (x) {
+    return '<button class="btn ' + (x.g === cur ? '' : 'ghost') + '" ' + (x.ready ? 'data-act="grade:' + x.g + '"' : 'disabled') + '>' + x.g + '학년' + (x.ready ? (x.term ? ' <small>' + x.term + '</small>' : '') : ' <small>준비 중</small>') + '</button>';
+  }).join('') + '</div></div>';
+};
+
 /* 처음 한 번: 이름 정하기 */
 A.intro = function () {
   Snd.want = 'home';
   V.render(
     '<div class="intro"><div class="intro-av">' + V.avatar('big') + '</div>' +
-    '<h1>별빛 공부 퀘스트</h1><p class="hint light">문제를 풀어 몬스터를 물리치고, 별을 모아 나만의 캐릭터를 꾸며요!</p>' +
-    '<div class="card"><h3>내 이름을 알려 주세요</h3><input id="nm" class="field" maxlength="8" placeholder="이름 (최대 8글자)" value="' + V.esc(S.s.name === '별이' ? '' : S.s.name) + '">' +
+    '<h1>' + ((window.APP_CFG && APP_CFG.appName) || '별빛 공부 퀘스트') + '</h1><p class="hint light">문제를 풀어 몬스터를 물리치고, 별을 모아 나만의 캐릭터를 꾸며요!</p>' +
+    A.gradePick() +
+    '<div class="card"><h3>' + (A.isPublic() ? '별명을 정해 주세요' : '내 이름을 알려 주세요') + '</h3>' + (A.isPublic() ? '<p class="hint">진짜 이름 말고 별명을 써 주세요. 이 기기 안에만 저장돼요.</p>' : '') + '<input id="nm" class="field" maxlength="8" placeholder="' + (A.isPublic() ? '별명' : '이름') + ' (최대 8글자)" value="' + V.esc(S.s.name === '별이' ? '' : S.s.name) + '">' +
     '<button class="btn" data-act="introgo">모험 시작!</button></div></div>'
   );
 };

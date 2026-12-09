@@ -1,6 +1,6 @@
 /* 저장소: 기기 안에만 저장해요 (회원가입 없음) */
 var S = {};
-S.KEY = 'starlight-study-v1';
+S.KEY = (window.APP_CFG && APP_CFG.edition === 'public') ? 'byeolbit-public-v1' : 'starlight-study-v1';
 
 S.ITEMS = [
   { id: 'pet-rabbit', type: 'pet', name: '토끼', price: 0 },
@@ -32,7 +32,7 @@ S.item = function (id) { for (var i = 0; i < S.ITEMS.length; i++) if (S.ITEMS[i]
 
 S.fresh = function () {
   return {
-    name: '별이', coins: 0, xp: 0, streak: 0, lastDay: '', maxStreak: 0,
+    name: '별이', grade: 0, coins: 0, xp: 0, streak: 0, lastDay: '', maxStreak: 0,
     owned: ['pet-rabbit', 'bg-night'],
     eq: { pet: 'pet-rabbit', hat: '', face: '', side: '', bg: 'bg-night' },
     news: [], stats: {}, items: {}, mast: {}, prog: {}, titles: [], wrong: [], reads: [],
