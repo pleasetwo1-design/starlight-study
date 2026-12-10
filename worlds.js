@@ -72,6 +72,14 @@ W.mathFor = function (g, list, bossName) {
   o.boss = { name: bossName, kind: 'owl' };
   return o;
 };
+/* 과학·사회는 학년별 문제 은행을 써요 */
+W.knowFor = function (g, w) {
+  if (w.id !== 'know') return null;
+  return [
+    { id: 's1', name: g + '학년 과학', mon: ['실험로봇', 'bug'], gen: function () { return G.knowQ('과학', 'know' + g); } },
+    { id: 's2', name: g + '학년 사회', mon: ['지도도깨비', 'tall'], gen: function () { return G.knowQ('사회', 'know' + g); } }
+  ];
+};
 W.byGrade[4] = [W.mathFor(4, [
   ['큰 수', ['억만이', 'blob'], 'g4big'],
   ['각도', ['각도깨비', 'tall'], 'g4angle'],
@@ -81,7 +89,7 @@ W.byGrade[4] = [W.mathFor(4, [
   ['분수의 덧셈과 뺄셈', ['분수토', 'bug'], 'g4frac'],
   ['소수의 덧셈과 뺄셈', ['소수점이', 'octo'], 'g4dec'],
   ['다각형', ['다각몬', 'round'], 'g4poly']
-], '수학대왕 4')].concat(W.byGrade[5].slice(1).map(function (w) { return W.cloneFor(4, w); }));
+], '수학대왕 4')].concat(W.byGrade[5].slice(1).map(function (w) { return W.cloneFor(4, w, W.knowFor(4, w)); }));
 W.byGrade[6] = [W.mathFor(6, [
   ['분수의 나눗셈', ['나눗셈토', 'bug'], 'g6fracdiv'],
   ['각기둥과 각뿔', ['각뿔몬', 'tall'], 'g6prism'],
@@ -90,7 +98,7 @@ W.byGrade[6] = [W.mathFor(6, [
   ['직육면체의 부피와 겉넓이', ['상자괴물', 'round'], 'g6volume'],
   ['비례식과 비례배분', ['비례곰', 'owl'], 'g6prop'],
   ['원의 넓이', ['동글몬', 'round'], 'g6circle']
-], '수학대왕 6')].concat(W.byGrade[5].slice(1).map(function (w) { return W.cloneFor(6, w); }));
+], '수학대왕 6')].concat(W.byGrade[5].slice(1).map(function (w) { return W.cloneFor(6, w, W.knowFor(6, w)); }));
 W.grade = 5;
 W.useGrade = function (g) { W.grade = W.byGrade[g] ? +g : 5; W.worlds = W.byGrade[W.grade]; };
 W.useGrade(5);
